@@ -46,15 +46,16 @@
 
   /* Панель інструментів */
   .toolbar{display:flex;flex-direction:row;align-items:center;gap:4px;padding:6px;background:#fff;border-bottom:1px solid #e4e4e7;overflow-x:auto;flex-shrink:0}
-  .tsep{flex-shrink:0;width:1px;height:24px;margin:0 4px;background:#e4e4e7}
-  .tool-btn{flex-shrink:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:#52525b;cursor:pointer;font-size:15px}
+  .tsep{flex-shrink:0;width:1px;height:26px;margin:0 4px;background:#e4e4e7}
+  .tool-btn{flex-shrink:0;width:39px;height:39px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:#52525b;cursor:pointer;font-size:16.5px}
   .tool-btn:hover:not(:disabled){background:#f4f4f5;color:#18181b}
   .tool-btn[aria-pressed="true"]{background:#18181b;color:#fff}
   .tool-btn:disabled{opacity:.3;cursor:default}
   .rot{transform:rotate(-90deg)}
+  @media (max-width:599px){ #undoBtn,#redoBtn,#undoBtn+#redoBtn+.tsep{display:none} .toolbar{justify-content:center} }
   @media (min-width:900px){
-    .toolbar{flex-direction:column;overflow:visible;width:52px;padding:8px 0;border-bottom:0;border-right:1px solid #e4e4e7}
-    .tsep{width:24px;height:1px;margin:4px 0}
+    .toolbar{flex-direction:column;overflow:visible;width:56px;padding:8px 0;border-bottom:0;border-right:1px solid #e4e4e7}
+    .tsep{width:26px;height:1px;margin:4px 0}
   }
 
   /* Робоча зона */
@@ -157,8 +158,8 @@
       <div class="optbar">
         <span class="tname" id="toolName">Олівець</span>
         <label id="fillWrap" hidden><input type="checkbox" id="fillShapes"> Заповнювати фігури</label>
-        <span class="optright" id="infoSize"></span>
-        <span class="optright" id="infoPos"></span>
+        <span class="optright" id="infoSize" hidden></span>
+        <span class="optright" id="infoPos" hidden></span>
       </div>
       <div class="workspace" id="workspace">
         <div class="frame" id="frame"><canvas id="canvas" width="512" height="512" aria-label="Полотно для малювання"></canvas></div>
