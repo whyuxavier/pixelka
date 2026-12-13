@@ -126,6 +126,10 @@
   .gh{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 12px;border-radius:9px;background:#18181b;color:#fff;text-decoration:none;font-weight:600;font-size:12px}
   .gh:hover{background:#3f3f46}
   .gh .fa-star{color:#facc15}
+  .langs{display:flex;gap:6px}
+  .lang-opt{flex:1;height:32px;border:1px solid #e4e4e7;border-radius:8px;background:#fff;cursor:pointer;font-weight:600}
+  .lang-opt:hover{background:#f4f4f5}
+  .lang-opt[aria-pressed="true"]{background:#18181b;border-color:#18181b;color:#fff}
 </style>
 </head>
 <body>
@@ -139,54 +143,54 @@
 
     <!-- Панель інструментів -->
     <div class="toolbar" id="toolbar">
-      <button class="tool-btn" id="undoBtn" title="Скасувати (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
-      <button class="tool-btn" id="redoBtn" title="Повторити (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
+      <button class="tool-btn" id="undoBtn" data-i18n-title="undoT" title="Скасувати (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="tool-btn" id="redoBtn" data-i18n-title="redoT" title="Повторити (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
       <div class="tsep"></div>
-      <button class="tool-btn" data-tool="pen" aria-pressed="true" title="Олівець (B)"><i class="fa-solid fa-pen"></i></button>
-      <button class="tool-btn" data-tool="eraser" aria-pressed="false" title="Гумка (E)"><i class="fa-solid fa-eraser"></i></button>
-      <button class="tool-btn" data-tool="fill" aria-pressed="false" title="Заливка (G)"><i class="fa-solid fa-fill-drip"></i></button>
-      <button class="tool-btn" data-tool="pick" aria-pressed="false" title="Піпетка (I)"><i class="fa-solid fa-eye-dropper"></i></button>
+      <button class="tool-btn" data-tool="pen" aria-pressed="true" data-i18n-title="penT" title="Олівець (B)"><i class="fa-solid fa-pen"></i></button>
+      <button class="tool-btn" data-tool="eraser" aria-pressed="false" data-i18n-title="eraserT" title="Гумка (E)"><i class="fa-solid fa-eraser"></i></button>
+      <button class="tool-btn" data-tool="fill" aria-pressed="false" data-i18n-title="fillT" title="Заливка (G)"><i class="fa-solid fa-fill-drip"></i></button>
+      <button class="tool-btn" data-tool="pick" aria-pressed="false" data-i18n-title="pickT" title="Піпетка (I)"><i class="fa-solid fa-eye-dropper"></i></button>
       <div class="tsep"></div>
-      <button class="tool-btn" data-tool="line" aria-pressed="false" title="Лінія (L)"><i class="fa-solid fa-minus"></i></button>
-      <button class="tool-btn" data-tool="rect" aria-pressed="false" title="Квадрат (R)"><i class="fa-regular fa-square"></i></button>
-      <button class="tool-btn" data-tool="triangle" aria-pressed="false" title="Трикутник (T)"><i class="fa-solid fa-play rot"></i></button>
-      <button class="tool-btn" data-tool="circle" aria-pressed="false" title="Коло (O)"><i class="fa-regular fa-circle"></i></button>
+      <button class="tool-btn" data-tool="line" aria-pressed="false" data-i18n-title="lineT" title="Лінія (L)"><i class="fa-solid fa-minus"></i></button>
+      <button class="tool-btn" data-tool="rect" aria-pressed="false" data-i18n-title="rectT" title="Квадрат (R)"><i class="fa-regular fa-square"></i></button>
+      <button class="tool-btn" data-tool="triangle" aria-pressed="false" data-i18n-title="triangleT" title="Трикутник (T)"><i class="fa-solid fa-play rot"></i></button>
+      <button class="tool-btn" data-tool="circle" aria-pressed="false" data-i18n-title="circleT" title="Коло (O)"><i class="fa-regular fa-circle"></i></button>
     </div>
 
     <!-- Полотно -->
     <div class="center">
       <div class="optbar">
         <span class="tname" id="toolName">Олівець</span>
-        <label id="fillWrap" hidden><input type="checkbox" id="fillShapes"> Заповнювати фігури</label>
+        <label id="fillWrap" hidden><input type="checkbox" id="fillShapes"> <span data-i18n="fillShapes">Заповнювати фігури</span></label>
         <span class="optright" id="infoSize" hidden></span>
         <span class="optright" id="infoPos" hidden></span>
       </div>
       <div class="workspace" id="workspace">
-        <div class="frame" id="frame"><canvas id="canvas" width="512" height="512" aria-label="Полотно для малювання"></canvas></div>
+        <div class="frame" id="frame"><canvas id="canvas" width="512" height="512" data-i18n-aria="canvasAria" aria-label="Полотно для малювання"></canvas></div>
       </div>
     </div>
 
     <!-- Права панель: шари й колір -->
     <aside class="panel">
-      <div class="sec-title"><span>Шари</span></div>
+      <div class="sec-title"><span data-i18n="layers">Шари</span></div>
       <div class="layers-list" id="layerList"></div>
       <div class="layers-foot">
         <div class="op-row">
-          <span>Прозорість</span>
+          <span data-i18n="opacity">Прозорість</span>
           <input type="range" id="opacity" min="0" max="100" value="100">
           <span class="op-val" id="opacityVal">100%</span>
         </div>
         <div class="lacts">
-          <button class="icon-btn" id="addLayerBtn" title="Новий шар"><i class="fa-solid fa-plus"></i></button>
-          <button class="icon-btn" id="dupLayerBtn" title="Дублювати шар"><i class="fa-solid fa-clone"></i></button>
-          <button class="icon-btn" id="upLayerBtn" title="Перемістити вище"><i class="fa-solid fa-arrow-up"></i></button>
-          <button class="icon-btn" id="downLayerBtn" title="Перемістити нижче"><i class="fa-solid fa-arrow-down"></i></button>
-          <button class="icon-btn" id="mergeLayerBtn" title="Злити з шаром нижче"><i class="fa-solid fa-compress"></i></button>
-          <button class="icon-btn" id="delLayerBtn" title="Видалити шар"><i class="fa-solid fa-trash-can"></i></button>
+          <button class="icon-btn" id="addLayerBtn" data-i18n-title="addLayer" title="Новий шар"><i class="fa-solid fa-plus"></i></button>
+          <button class="icon-btn" id="dupLayerBtn" data-i18n-title="dupLayer" title="Дублювати шар"><i class="fa-solid fa-clone"></i></button>
+          <button class="icon-btn" id="upLayerBtn" data-i18n-title="upLayer" title="Перемістити вище"><i class="fa-solid fa-arrow-up"></i></button>
+          <button class="icon-btn" id="downLayerBtn" data-i18n-title="downLayer" title="Перемістити нижче"><i class="fa-solid fa-arrow-down"></i></button>
+          <button class="icon-btn" id="mergeLayerBtn" data-i18n-title="mergeDown" title="Злити з шаром нижче"><i class="fa-solid fa-compress"></i></button>
+          <button class="icon-btn" id="delLayerBtn" data-i18n-title="delLayer" title="Видалити шар"><i class="fa-solid fa-trash-can"></i></button>
         </div>
       </div>
       <div class="color-sec">
-        <div class="sec-title"><span>Колір</span><input type="color" id="colorInput" value="#000000" title="Свій колір"></div>
+        <div class="sec-title"><span data-i18n="color">Колір</span><input type="color" id="colorInput" value="#000000" data-i18n-title="ownColor" title="Свій колір"></div>
         <div class="palette" id="palette"></div>
       </div>
     </aside>
@@ -199,7 +203,7 @@
   <div class="dialog" role="dialog" aria-modal="true">
     <div class="dhead">
       <h3 id="dlgTitle"></h3>
-      <button class="icon-btn" id="dlgClose" title="Закрити"><i class="fa-solid fa-xmark"></i></button>
+      <button class="icon-btn" id="dlgClose" data-i18n-title="close" title="Закрити"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="dlgBody"></div>
   </div>
@@ -217,9 +221,103 @@
   const MAX_CELLS = 128, MAX_CANVAS_PX = 512, HISTORY_LIMIT = 40, MAX_LAYERS = 16;
   const STORE_KEY = 'pixelka-autosave-v2';
   const REPO_URL = 'https://github.com/whyuxavier/pixelka';
+
+  const I18N = {
+    uk: {
+      undoT: 'Скасувати (Ctrl+Z)', redoT: 'Повторити (Ctrl+Y)',
+      penT: 'Олівець (B)', eraserT: 'Гумка (E)', fillT: 'Заливка (G)', pickT: 'Піпетка (I)',
+      lineT: 'Лінія (L)', rectT: 'Квадрат (R)', triangleT: 'Трикутник (T)', circleT: 'Коло (O)',
+      pen: 'Олівець', eraser: 'Гумка', fill: 'Заливка', pick: 'Піпетка',
+      line: 'Лінія', rect: 'Квадрат', triangle: 'Трикутник', circle: 'Коло',
+      fillShapes: 'Заповнювати фігури', layers: 'Шари', opacity: 'Прозорість', color: 'Колір',
+      addLayer: 'Новий шар', dupLayer: 'Дублювати шар', upLayer: 'Перемістити вище', downLayer: 'Перемістити нижче',
+      mergeDown: 'Злити з шаром нижче', delLayer: 'Видалити шар', ownColor: 'Свій колір', close: 'Закрити',
+      canvasAria: 'Полотно для малювання',
+      sizeInfo: (c, r, n) => `${c} × ${r} · шарів: ${n}`,
+      hideLayer: 'Приховати шар', showLayer: 'Показати шар', renameHint: 'Подвійний клік — перейменувати',
+      lockLayer: 'Заблокувати шар', unlockLayer: 'Розблокувати шар',
+      layer: 'Шар', layerN: n => `Шар ${n}`, copyOf: s => `${s} копія`, imageN: n => `Зображення ${n}`,
+      locked: 'Шар заблоковано', lockedHint: 'Шар заблоковано — розблокуй його в панелі шарів', hiddenHint: 'Шар приховано — покажи його',
+      newCanvas: 'Нове полотно', canvasSize: 'Розмір полотна',
+      newCanvasText: 'Почати з порожнього полотна. Попередній малюнок можна повернути через Ctrl+Z.',
+      resizeText: 'Малюнок лишиться по центру. Краї, що не влазять, обріжуться.',
+      create: 'Створити', apply: 'Застосувати', cellsRange: n => `Від 1 до ${n} клітинок по кожній стороні`,
+      savePng: 'Зберегти PNG', savePngText: 'Довша сторона зображення в пікселях. Прозорі місця лишаються прозорими.', save: 'Зберегти',
+      projSaved: 'Проєкт збережено', openFail: 'Не вдалося відкрити цей файл', projOpened: 'Проєкт відкрито',
+      layerLimit: n => `Ліміт шарів: ${n}`, imgFail: 'Не вдалося відкрити зображення', notImage: 'Це не зображення',
+      iosInstall: 'На iPhone: «Поділитися» → «На початковий екран»',
+      about: 'Про піксельку', language: 'Мова',
+      aboutText: 'Піксельний редактор із шарами. Працює прямо в браузері, нічого встановлювати не треба.',
+      layersText: 'Кожен шар малюється окремо. Приховані й заблоковані шари не змінюються. Щоб не втратити шари, збережи проєкт.',
+      hotkeys: 'Гарячі клавіші', kBack: 'Назад', kFwd: 'Уперед', kSave: 'Зберегти проєкт', kClear: 'Очистити шар', kPaste: 'Вставити зображення',
+      repo: 'Репозиторій на GitHub',
+      mFile: 'Файл', mEdit: 'Правка', mChange: 'Змінити',
+      newCanvasM: 'Нове полотно…', openProj: 'Відкрити проєкт…', saveProj: 'Зберегти проєкт',
+      importImg: 'Імпортувати зображення…', savePngM: 'Зберегти PNG…', install: 'Встановити як застосунок',
+      undo: 'Скасувати', redo: 'Повторити', clearLayer: 'Очистити шар', clearAll: 'Очистити всі шари',
+      canvasSizeM: 'Розмір полотна…', flipH: 'Віддзеркалити шар по горизонталі', flipV: 'Віддзеркалити шар по вертикалі',
+      invert: 'Інвертувати кольори шару',
+    },
+    en: {
+      undoT: 'Undo (Ctrl+Z)', redoT: 'Redo (Ctrl+Y)',
+      penT: 'Pencil (B)', eraserT: 'Eraser (E)', fillT: 'Fill (G)', pickT: 'Eyedropper (I)',
+      lineT: 'Line (L)', rectT: 'Square (R)', triangleT: 'Triangle (T)', circleT: 'Circle (O)',
+      pen: 'Pencil', eraser: 'Eraser', fill: 'Fill', pick: 'Eyedropper',
+      line: 'Line', rect: 'Square', triangle: 'Triangle', circle: 'Circle',
+      fillShapes: 'Fill shapes', layers: 'Layers', opacity: 'Opacity', color: 'Color',
+      addLayer: 'New layer', dupLayer: 'Duplicate layer', upLayer: 'Move up', downLayer: 'Move down',
+      mergeDown: 'Merge down', delLayer: 'Delete layer', ownColor: 'Custom color', close: 'Close',
+      canvasAria: 'Drawing canvas',
+      sizeInfo: (c, r, n) => `${c} × ${r} · layers: ${n}`,
+      hideLayer: 'Hide layer', showLayer: 'Show layer', renameHint: 'Double-click to rename',
+      lockLayer: 'Lock layer', unlockLayer: 'Unlock layer',
+      layer: 'Layer', layerN: n => `Layer ${n}`, copyOf: s => `${s} copy`, imageN: n => `Image ${n}`,
+      locked: 'Layer is locked', lockedHint: 'Layer is locked — unlock it in the layers panel', hiddenHint: 'Layer is hidden — show it first',
+      newCanvas: 'New canvas', canvasSize: 'Canvas size',
+      newCanvasText: 'Start with an empty canvas. You can bring back the previous drawing with Ctrl+Z.',
+      resizeText: 'The drawing stays centered. Edges that don’t fit are cropped.',
+      create: 'Create', apply: 'Apply', cellsRange: n => `From 1 to ${n} cells per side`,
+      savePng: 'Save PNG', savePngText: 'Longer side of the image in pixels. Transparent areas stay transparent.', save: 'Save',
+      projSaved: 'Project saved', openFail: 'Couldn’t open this file', projOpened: 'Project opened',
+      layerLimit: n => `Layer limit: ${n}`, imgFail: 'Couldn’t open the image', notImage: 'This is not an image',
+      iosInstall: 'On iPhone: Share → Add to Home Screen',
+      about: 'About Pixelka', language: 'Language',
+      aboutText: 'A pixel art editor with layers. Works right in the browser, nothing to install.',
+      layersText: 'Each layer is drawn separately. Hidden and locked layers don’t change. Save the project to keep your layers.',
+      hotkeys: 'Hotkeys', kBack: 'Undo', kFwd: 'Redo', kSave: 'Save project', kClear: 'Clear layer', kPaste: 'Paste image',
+      repo: 'Repository on GitHub',
+      mFile: 'File', mEdit: 'Edit', mChange: 'Image',
+      newCanvasM: 'New canvas…', openProj: 'Open project…', saveProj: 'Save project',
+      importImg: 'Import image…', savePngM: 'Save PNG…', install: 'Install as app',
+      undo: 'Undo', redo: 'Redo', clearLayer: 'Clear layer', clearAll: 'Clear all layers',
+      canvasSizeM: 'Canvas size…', flipH: 'Flip layer horizontally', flipV: 'Flip layer vertically',
+      invert: 'Invert layer colors',
+    }
+  };
+  const LANG_KEY = 'pixelka-lang';
+  let lang = (() => {
+    try { const v = localStorage.getItem(LANG_KEY); if (v === 'uk' || v === 'en') return v; } catch (_) {}
+    return /^(uk|ru)/i.test(navigator.language || '') ? 'uk' : 'en';
+  })();
+  const t = window.__t = (k, ...a) => { const v = I18N[lang][k] ?? I18N.uk[k]; return typeof v === 'function' ? v(...a) : v; };
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    document.title = lang === 'uk' ? 'Пікселька' : 'Pixelka';
+    document.querySelector('.brand-text').innerHTML = '&nbsp;' + document.title;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  }
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem(LANG_KEY, l); } catch (_) {}
+    layers.forEach(L => {
+      const m = /^(?:Шар|Layer) (\d+)$/.exec(L.name);
+      if (m) L.name = t('layerN', m[1]);
+    });
+    applyStatic(); buildMenubar(); selectTool(tool); renderAll();
+  }
   const SHAPES = ['line', 'rect', 'triangle', 'circle'];
-  const TOOL_NAMES = { pen: 'Олівець', eraser: 'Гумка', fill: 'Заливка', pick: 'Піпетка',
-                       line: 'Лінія', rect: 'Квадрат', triangle: 'Трикутник', circle: 'Коло' };
   const HOTKEYS = { b: 'pen', e: 'eraser', g: 'fill', i: 'pick', l: 'line', r: 'rect', t: 'triangle', o: 'circle' };
 
   const canvas = $('canvas');
@@ -290,7 +388,7 @@
     $('redoBtn').disabled = !redoStack.length;
   }
   function updateSizeInfo() {
-    $('infoSize').textContent = `${cols} × ${rows} · шарів: ${layers.length}`;
+    $('infoSize').textContent = t('sizeInfo', cols, rows, layers.length);
   }
 
   /* ---------- Відмалювання ---------- */
@@ -360,7 +458,7 @@
         active = i; renderLayers(); syncOpacity();
       });
 
-      const eye = iconBtn(L.visible ? 'fa-eye' : 'fa-eye-slash', L.visible ? 'Приховати шар' : 'Показати шар');
+      const eye = iconBtn(L.visible ? 'fa-eye' : 'fa-eye-slash', L.visible ? t('hideLayer') : t('showLayer'));
       eye.addEventListener('click', e => { e.stopPropagation(); pushHistory(); L.visible = !L.visible; renderAll(); });
 
       const thumb = document.createElement('canvas');
@@ -369,10 +467,10 @@
       const name = document.createElement('span');
       name.className = 'layer-name';
       name.textContent = L.name;
-      name.title = 'Подвійний клік — перейменувати';
+      name.title = t('renameHint');
       name.addEventListener('dblclick', e => { e.stopPropagation(); startRename(i, name); });
 
-      const lock = iconBtn(L.locked ? 'fa-lock' : 'fa-lock-open', L.locked ? 'Розблокувати шар' : 'Заблокувати шар');
+      const lock = iconBtn(L.locked ? 'fa-lock' : 'fa-lock-open', L.locked ? t('unlockLayer') : t('lockLayer'));
       lock.addEventListener('click', e => { e.stopPropagation(); pushHistory(); L.locked = !L.locked; renderAll(); });
 
       row.append(eye, thumb, name, lock);
@@ -419,14 +517,14 @@
   function addLayer() {
     if (layers.length >= MAX_LAYERS) return;
     pushHistory();
-    layers.splice(active + 1, 0, makeLayer(`Шар ${layers.length + 1}`));
+    layers.splice(active + 1, 0, makeLayer(t('layerN', layers.length + 1)));
     active++; renderAll(); syncOpacity();
   }
   function duplicateLayer() {
     if (layers.length >= MAX_LAYERS) return;
     pushHistory();
     const s = cur();
-    const copy = makeLayer(`${s.name} копія`, s.pixels.slice());
+    const copy = makeLayer(t('copyOf', s.name), s.pixels.slice());
     copy.opacity = s.opacity;
     layers.splice(active + 1, 0, copy);
     active++; renderAll(); syncOpacity();
@@ -449,7 +547,7 @@
   function mergeDown() {
     if (active <= 0) return;
     const up = cur(), dn = layers[active - 1];
-    if (up.locked || dn.locked) return toast('Шар заблоковано');
+    if (up.locked || dn.locked) return toast(t('locked'));
     pushHistory();
     if (up.visible) {
       for (let i = 0; i < up.pixels.length; i++) if (up.pixels[i] !== null) dn.pixels[i] = up.pixels[i];
@@ -458,7 +556,7 @@
     active--; renderAll(); syncOpacity();
   }
   function clearLayer() {
-    if (cur().locked) return toast('Шар заблоковано');
+    if (cur().locked) return toast(t('locked'));
     pushHistory();
     cur().pixels = emptyPixels();
     renderAll();
@@ -469,7 +567,7 @@
     renderAll();
   }
   function flipLayer(horizontal) {
-    if (cur().locked) return toast('Шар заблоковано');
+    if (cur().locked) return toast(t('locked'));
     pushHistory();
     const P = cur().pixels, out = emptyPixels();
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
@@ -481,7 +579,7 @@
     renderAll();
   }
   function invertLayer() {
-    if (cur().locked) return toast('Шар заблоковано');
+    if (cur().locked) return toast(t('locked'));
     pushHistory();
     cur().pixels = cur().pixels.map(v => v
       ? '#' + [1, 3, 5].map(p => (255 - parseInt(v.slice(p, p + 2), 16)).toString(16).padStart(2, '0')).join('')
@@ -588,8 +686,8 @@
   }
   function canDraw() {
     const L = cur();
-    if (L.locked) { toast('Шар заблоковано — розблокуй його в панелі шарів'); return false; }
-    if (!L.visible) { toast('Шар приховано — покажи його'); return false; }
+    if (L.locked) { toast(t('lockedHint')); return false; }
+    if (!L.visible) { toast(t('hiddenHint')); return false; }
     return true;
   }
   function getCellCoords(e) {
@@ -644,7 +742,7 @@
   function selectTool(t) {
     tool = t;
     document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
-    $('toolName').textContent = TOOL_NAMES[t];
+    $('toolName').textContent = window.__t(t);
     $('fillWrap').hidden = !SHAPES.includes(t);
   }
 
@@ -702,7 +800,7 @@
     if (mode === 'new') {
       pushHistory();
       cols = nc; rows = nr;
-      layers = [makeLayer('Шар 1')]; active = 0;
+      layers = [makeLayer(t('layerN', 1))]; active = 0;
     } else {
       if (nc === cols && nr === rows) return;
       if (!sizeSource) sizeSource = { cols, rows, pixels: layers.map(l => l.pixels.slice()) };
@@ -716,18 +814,16 @@
   function openSizeDialog(mode) {
     const isNew = mode === 'new';
     const presets = [[8, 8], [16, 16], [32, 32], [64, 64], [16, 8], [32, 16], [8, 16], [16, 32]];
-    openDialog(isNew ? 'Нове полотно' : 'Розмір полотна',
-      `<p>${isNew
-        ? 'Почати з порожнього полотна. Попередній малюнок можна повернути через Ctrl+Z.'
-        : 'Малюнок лишиться по центру. Краї, що не влазять, обріжуться.'}</p>
+    openDialog(isNew ? t('newCanvas') : t('canvasSize'),
+      `<p>${isNew ? t('newCanvasText') : t('resizeText')}</p>
        <div class="grid-sizes">${presets.map(([c, r]) => `<button class="size-btn" data-c="${c}" data-r="${r}">${c}×${r}</button>`).join('')}</div>
        <div class="row">
          <input class="num" id="dlgCols" type="number" min="1" max="${MAX_CELLS}" value="${cols}">
          <span>×</span>
          <input class="num" id="dlgRows" type="number" min="1" max="${MAX_CELLS}" value="${rows}">
-         <button class="btn btn-dark" id="dlgApply" style="margin-left:auto">${isNew ? 'Створити' : 'Застосувати'}</button>
+         <button class="btn btn-dark" id="dlgApply" style="margin-left:auto">${isNew ? t('create') : t('apply')}</button>
        </div>
-       <p style="margin:8px 0 0;font-size:11px">Від 1 до ${MAX_CELLS} клітинок по кожній стороні</p>`,
+       <p style="margin:8px 0 0;font-size:11px">${t('cellsRange', MAX_CELLS)}</p>`,
       () => {
         document.querySelectorAll('#dlgBody .size-btn').forEach(b =>
           b.addEventListener('click', () => applyGrid(+b.dataset.c, +b.dataset.r, mode)));
@@ -759,15 +855,15 @@
     download(out.toDataURL('image/png'), `pixel-art-${cols}x${rows}.png`);
   }
   function openExportDialog() {
-    openDialog('Зберегти PNG',
-      `<p>Довша сторона зображення в пікселях. Прозорі місця лишаються прозорими.</p>
+    openDialog(t('savePng'),
+      `<p>${t('savePngText')}</p>
        <div class="row">
          <select id="dlgExport" class="sel-box">
            <option value="512">512 px</option>
            <option value="1024" selected>1024 px</option>
            <option value="2048">2048 px</option>
          </select>
-         <button class="btn btn-dark" id="dlgExportGo" style="margin-left:auto"><i class="fa-solid fa-download"></i> Зберегти</button>
+         <button class="btn btn-dark" id="dlgExportGo" style="margin-left:auto"><i class="fa-solid fa-download"></i> ${t('save')}</button>
        </div>`,
       () => $('dlgExportGo').addEventListener('click', () => {
         exportPNG(+$('dlgExport').value);
@@ -791,7 +887,7 @@
     for (const l of d.layers) {
       if (!l || !Array.isArray(l.pixels) || l.pixels.length !== n || !l.pixels.every(okColor)) return null;
       const op = Number.isFinite(+l.opacity) ? Math.min(100, Math.max(0, +l.opacity)) : 100;
-      out.push({ name: String(l.name || 'Шар').slice(0, 40), visible: l.visible !== false,
+      out.push({ name: String(l.name || t('layer')).slice(0, 40), visible: l.visible !== false,
                  locked: !!l.locked, opacity: op, pixels: l.pixels.slice() });
     }
     return { cols: d.cols, rows: d.rows, active: Math.min(Math.max(0, d.active | 0), out.length - 1), layers: out };
@@ -801,23 +897,23 @@
     const url = URL.createObjectURL(blob);
     download(url, `pixelka-${cols}x${rows}.json`);
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast('Проєкт збережено');
+    toast(t('projSaved'));
   }
   function openProjectFile(file) {
     const reader = new FileReader();
     reader.onload = () => {
       let parsed = null;
       try { parsed = parseProject(JSON.parse(reader.result)); } catch (_) { parsed = null; }
-      if (!parsed) return toast('Не вдалося відкрити цей файл');
+      if (!parsed) return toast(t('openFail'));
       pushHistory();
       applyDoc(parsed);
       afterDocChange();
-      toast('Проєкт відкрито');
+      toast(t('projOpened'));
     };
     reader.readAsText(file);
   }
   function importImage(src) {
-    if (layers.length >= MAX_LAYERS) return toast(`Ліміт шарів: ${MAX_LAYERS}`);
+    if (layers.length >= MAX_LAYERS) return toast(t('layerLimit', MAX_LAYERS));
     const img = new Image();
     img.onload = () => {
       const w = img.naturalWidth, h = img.naturalHeight;
@@ -847,16 +943,16 @@
         pixels[py * cols + px] = d[i + 3] < 128 ? null : '#' + hex(d[i]) + hex(d[i + 1]) + hex(d[i + 2]);
       }
       pushHistory();
-      layers.splice(active + 1, 0, makeLayer(`Зображення ${layers.length + 1}`, pixels));
+      layers.splice(active + 1, 0, makeLayer(t('imageN', layers.length + 1), pixels));
       active++;
       renderAll(); syncOpacity();
     };
-    img.onerror = () => toast('Не вдалося відкрити зображення');
+    img.onerror = () => toast(t('imgFail'));
     img.src = src;
   }
   function importFile(file) {
     if (!file) return;
-    if (!/^image\//.test(file.type)) return toast('Це не зображення');
+    if (!/^image\//.test(file.type)) return toast(t('notImage'));
     const r = new FileReader();
     r.onload = () => importImage(r.result);
     r.readAsDataURL(file);
@@ -888,23 +984,32 @@
     $('overlay').classList.remove('open');
   }
   function openAbout() {
-    openDialog('Про піксельку', `
+    openDialog(t('about'), `
       <div class="about">
-        <p>Піксельний редактор із шарами. Працює прямо в браузері, нічого встановлювати не треба.</p>
-        <h4>Шари</h4>
-        <p>Кожен шар малюється окремо. Приховані й заблоковані шари не змінюються. Щоб не втратити шари, збережи проєкт.</p>
-        <h4>Гарячі клавіші</h4>
+        <p>${t('aboutText')}</p>
+        <h4>${t('language')}</h4>
+        <div class="langs">
+          <button class="lang-opt" data-lang="uk" aria-pressed="${lang === 'uk'}">Українська</button>
+          <button class="lang-opt" data-lang="en" aria-pressed="${lang === 'en'}">English</button>
+        </div>
+        <h4>${t('layers')}</h4>
+        <p>${t('layersText')}</p>
+        <h4>${t('hotkeys')}</h4>
         <ul class="keys">
-          <li><kbd>B</kbd>Олівець</li><li><kbd>E</kbd>Гумка</li>
-          <li><kbd>G</kbd>Заливка</li><li><kbd>I</kbd>Піпетка</li>
-          <li><kbd>L</kbd>Лінія</li><li><kbd>R</kbd>Квадрат</li>
-          <li><kbd>T</kbd>Трикутник</li><li><kbd>O</kbd>Коло</li>
-          <li><kbd>Ctrl Z</kbd>Назад</li><li><kbd>Ctrl Y</kbd>Уперед</li>
-          <li><kbd>Ctrl S</kbd>Зберегти проєкт</li><li><kbd>Delete</kbd>Очистити шар</li>
-          <li><kbd>Ctrl V</kbd>Вставити зображення</li>
+          <li><kbd>B</kbd>${t('pen')}</li><li><kbd>E</kbd>${t('eraser')}</li>
+          <li><kbd>G</kbd>${t('fill')}</li><li><kbd>I</kbd>${t('pick')}</li>
+          <li><kbd>L</kbd>${t('line')}</li><li><kbd>R</kbd>${t('rect')}</li>
+          <li><kbd>T</kbd>${t('triangle')}</li><li><kbd>O</kbd>${t('circle')}</li>
+          <li><kbd>Ctrl Z</kbd>${t('kBack')}</li><li><kbd>Ctrl Y</kbd>${t('kFwd')}</li>
+          <li><kbd>Ctrl S</kbd>${t('kSave')}</li><li><kbd>Delete</kbd>${t('kClear')}</li>
+          <li><kbd>Ctrl V</kbd>${t('kPaste')}</li>
         </ul>
-        <a class="gh" href="${REPO_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-star"></i> Репозиторій на GitHub</a>
-      </div>`);
+        <a class="gh" href="${REPO_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-star"></i> ${t('repo')}</a>
+      </div>`, () => {
+        document.querySelectorAll('#dlgBody .lang-opt').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.lang !== lang) { setLang(b.dataset.lang); openAbout(); }
+        }));
+      });
   }
 
   /* ---------- Рядок меню ---------- */
@@ -921,37 +1026,37 @@
       p.prompt();
       return;
     }
-    toast('На iPhone: «Поділитися» → «На початковий екран»');
+    toast(t('iosInstall'));
   }
 
   const MENUS = [
-    { label: 'Файл', items: () => [
-        { t: 'Нове полотно…', run: () => openSizeDialog('new') },
-        { t: 'Відкрити проєкт…', hint: 'Ctrl O', run: () => $('projInput').click() },
-        { t: 'Зберегти проєкт', hint: 'Ctrl S', run: saveProject },
+    { get label() { return t('mFile'); }, items: () => [
+        { t: t('newCanvasM'), run: () => openSizeDialog('new') },
+        { t: t('openProj'), hint: 'Ctrl O', run: () => $('projInput').click() },
+        { t: t('saveProj'), hint: 'Ctrl S', run: saveProject },
         { sep: true },
-        { t: 'Імпортувати зображення…', run: () => $('imgInput').click() },
-        { t: 'Зберегти PNG…', run: openExportDialog },
+        { t: t('importImg'), run: () => $('imgInput').click() },
+        { t: t('savePngM'), run: openExportDialog },
         { sep: true },
-        { t: 'Встановити як застосунок', run: installApp, show: () => !!deferredInstall || (isIOS() && !isStandalone()) },
+        { t: t('install'), run: installApp, show: () => !!deferredInstall || (isIOS() && !isStandalone()) },
       ] },
-    { label: 'Правка', items: () => [
-        { t: 'Скасувати', hint: 'Ctrl Z', run: undo, dis: () => !undoStack.length },
-        { t: 'Повторити', hint: 'Ctrl Y', run: redo, dis: () => !redoStack.length },
+    { get label() { return t('mEdit'); }, items: () => [
+        { t: t('undo'), hint: 'Ctrl Z', run: undo, dis: () => !undoStack.length },
+        { t: t('redo'), hint: 'Ctrl Y', run: redo, dis: () => !redoStack.length },
         { sep: true },
-        { t: 'Очистити шар', hint: 'Delete', run: clearLayer },
-        { t: 'Очистити всі шари', run: clearAll },
+        { t: t('clearLayer'), hint: 'Delete', run: clearLayer },
+        { t: t('clearAll'), run: clearAll },
       ] },
-    { label: 'Змінити', items: () => [
-        { t: 'Розмір полотна…', run: () => openSizeDialog('resize') },
+    { get label() { return t('mChange'); }, items: () => [
+        { t: t('canvasSizeM'), run: () => openSizeDialog('resize') },
         { sep: true },
-        { t: 'Віддзеркалити шар по горизонталі', run: () => flipLayer(true) },
-        { t: 'Віддзеркалити шар по вертикалі', run: () => flipLayer(false) },
-        { t: 'Інвертувати кольори шару', run: invertLayer },
+        { t: t('flipH'), run: () => flipLayer(true) },
+        { t: t('flipV'), run: () => flipLayer(false) },
+        { t: t('invert'), run: invertLayer },
         { sep: true },
-        { t: 'Злити з шаром нижче', run: mergeDown, dis: () => active <= 0 },
+        { t: t('mergeDown'), run: mergeDown, dis: () => active <= 0 },
       ] },
-    { label: 'Про піксельку', action: openAbout },
+    { get label() { return t('about'); }, action: openAbout },
   ];
 
   function closeMenus() {
@@ -982,6 +1087,7 @@
   }
   function buildMenubar() {
     const bar = $('menubar');
+    bar.querySelectorAll('.mwrap').forEach(w => w.remove());
     MENUS.forEach((m, i) => {
       const wrap = document.createElement('div'); wrap.className = 'mwrap';
       const btn = document.createElement('button'); btn.className = 'mb-btn'; btn.textContent = m.label;
@@ -998,8 +1104,8 @@
         if (openMenu !== -1 && openMenu !== i && !m.action) openMenuAt(i);
       });
     });
-    document.addEventListener('click', closeMenus);
   }
+  document.addEventListener('click', closeMenus);
 
   /* ---------- Керування з клавіатури, вставка, перетягування ---------- */
   document.addEventListener('keydown', e => {
@@ -1088,10 +1194,11 @@
     applyDoc(saved);
   } else {
     cols = rows = 16;
-    layers = [makeLayer('Шар 1')];
+    layers = [makeLayer(t('layerN', 1))];
     active = 0;
   }
   buildPalette();
+  applyStatic();
   buildMenubar();
   selectTool('pen');
   syncPalette();
